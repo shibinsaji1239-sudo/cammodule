@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ESP32-CAM Live Stream</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            padding: 15px;
+            background: #1e293b;
+            margin: 0;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        img {
+            width: 90%;
+            max-width: 640px;
+            border-radius: 12px;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56,189,248,0.6);
+        }
+
+        .status {
+            margin-top: 15px;
+            color: #22c55e;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📡 ESP32-CAM Live Streaming</h1>
+
+    <div class="container">
+        <!-- STREAM -->
+        <img id="stream" src="http://192.168.1.XX:81/stream" />
+
+        <div class="status">Status: Connected</div>
+
+        <!-- REFRESH BUTTON -->
+        <button onclick="reloadStream()">Reload Stream</button>
+    </div>
+
+    <script>
+        function reloadStream() {
+            const img = document.getElementById("stream");
+            img.src = "";
+            setTimeout(() => {
+                img.src = "http://192.168.1.XX:81/stream";
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
